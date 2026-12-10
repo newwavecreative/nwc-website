@@ -110,7 +110,7 @@ Five extra templates share one layout and differ only in copy:
 | `/wordpress-development`   | NWC Ad — WordPress Development          | `nwc-landing/ad-pages/wordpress-development.php`   |
 | `/ai-implementation`       | NWC Ad — AI Implementation              | `nwc-landing/ad-pages/ai-implementation.php`       |
 | `/marketing-support`       | NWC Ad — Marketing Support & CRM        | `nwc-landing/ad-pages/marketing-support.php`       |
-| `/seo-google-ads`          | NWC Ad — SEO & Google Ads               | `nwc-landing/ad-pages/seo-google-ads.php`          |
+| `/seo-sem-aeo` (suggested) | NWC Ad — SEO, SEM & AEO                 | `nwc-landing/ad-pages/search-marketing.php`        |
 | `/middle-tennessee-agency` | NWC Ad — Middle Tennessee Agency        | `nwc-landing/ad-pages/middle-tennessee-agency.php` |
 
 **Create each page:** Pages → Add New → title it, set the permalink slug from the

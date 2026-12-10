@@ -25,7 +25,7 @@ function nwc_ad_templates() {
 		'nwc-ad-wordpress' => array( 'NWC Ad — WordPress Development', 'wordpress-development.php' ),
 		'nwc-ad-ai'        => array( 'NWC Ad — AI Implementation', 'ai-implementation.php' ),
 		'nwc-ad-marketing' => array( 'NWC Ad — Marketing Support & CRM', 'marketing-support.php' ),
-		'nwc-ad-search'    => array( 'NWC Ad — SEO & Google Ads', 'seo-google-ads.php' ),
+		'nwc-ad-search'    => array( 'NWC Ad — SEO, SEM & AEO', 'search-marketing.php' ),
 		'nwc-ad-local'     => array( 'NWC Ad — Middle Tennessee Agency', 'middle-tennessee-agency.php' ),
 	);
 }
