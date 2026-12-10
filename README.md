@@ -100,3 +100,26 @@ preview from the partial:
 Navbar · Hero · CTA band · Logo marquee · About · Flip cards · Count-up stats ·
 Programs (×3) · Blog cards · Comparison table · Pricing · Bento "How It Works" ·
 Testimonials marquee · Final CTA · Footer.
+
+## Ad landing pages (ChatGPT ads)
+
+Five extra templates share one layout and differ only in copy:
+
+| Page URL (slug)            | Template to pick                        | Copy file                                   |
+|----------------------------|-----------------------------------------|---------------------------------------------|
+| `/wordpress-development`   | NWC Ad — WordPress Development          | `nwc-landing/ad-pages/wordpress-development.php`   |
+| `/ai-implementation`       | NWC Ad — AI Implementation              | `nwc-landing/ad-pages/ai-implementation.php`       |
+| `/marketing-support`       | NWC Ad — Marketing Support & CRM        | `nwc-landing/ad-pages/marketing-support.php`       |
+| `/seo-google-ads`          | NWC Ad — SEO & Google Ads               | `nwc-landing/ad-pages/seo-google-ads.php`          |
+| `/middle-tennessee-agency` | NWC Ad — Middle Tennessee Agency        | `nwc-landing/ad-pages/middle-tennessee-agency.php` |
+
+**Create each page:** Pages → Add New → title it, set the permalink slug from the
+table, choose the template under *Page Attributes → Template*, Publish. The page
+body in the WordPress editor is ignored — all copy comes from the copy file.
+
+**Edit copy:** open the copy file, change the text inside the quotes, push.
+See `nwc-landing/ad-pages/_README.txt` for the rules. Search for `TODO` to find
+the testimonials and FAQ answers still waiting on you (they stay hidden until filled).
+
+Shared layout: `template-parts/ad-landing.php`. Styles: bottom of `styles.css`
+under "AD LANDING PAGES".

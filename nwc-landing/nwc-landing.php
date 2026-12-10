@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       New Wave Creative — Landing
- * Description:        Registers the "NWC Landing" page template (custom-coded landing page). Loads its own CSS/JS only on pages using that template, so the rest of the site is untouched.
- * Version:           1.0.0
+ * Description:        Registers the "NWC Landing" page template plus five "NWC Ad" service landing templates. Loads its own CSS/JS only on pages using that template, so the rest of the site is untouched.
+ * Version:           1.1.0
  * Author:            New Wave Creative
  * License:           GPL-2.0-or-later
  */
@@ -14,6 +14,31 @@ define( 'NWC_LANDING_URL', plugin_dir_url( __FILE__ ) );
 
 /** Template identifier stored as the page's _wp_page_template meta. */
 const NWC_LANDING_SLUG = 'nwc-landing';
+
+/**
+ * Ad landing pages (ChatGPT ads). Each one is its own template in the
+ * Page Attributes → Template dropdown. Copy lives in ad-pages/<file>.php.
+ *   template slug => [ dropdown label, content file ]
+ */
+function nwc_ad_templates() {
+	return array(
+		'nwc-ad-wordpress' => array( 'NWC Ad — WordPress Development', 'wordpress-development.php' ),
+		'nwc-ad-ai'        => array( 'NWC Ad — AI Implementation', 'ai-implementation.php' ),
+		'nwc-ad-marketing' => array( 'NWC Ad — Marketing Support & CRM', 'marketing-support.php' ),
+		'nwc-ad-search'    => array( 'NWC Ad — SEO & Google Ads', 'seo-google-ads.php' ),
+		'nwc-ad-local'     => array( 'NWC Ad — Middle Tennessee Agency', 'middle-tennessee-agency.php' ),
+	);
+}
+
+/** The current page's template slug if it is one of ours, else ''. */
+function nwc_current_template() {
+	if ( ! is_page() ) { return ''; }
+	$slug = get_page_template_slug( get_queried_object_id() );
+	if ( NWC_LANDING_SLUG === $slug || isset( nwc_ad_templates()[ $slug ] ) ) {
+		return $slug;
+	}
+	return '';
+}
 
 /**
  * Versioned asset URL (adds ?v=<filemtime>) so browsers/CDNs always fetch the
@@ -33,6 +58,9 @@ function nwc_landing_asset( $rel ) {
  */
 add_filter( 'theme_page_templates', function ( $templates ) {
 	$templates[ NWC_LANDING_SLUG ] = 'NWC Landing';
+	foreach ( nwc_ad_templates() as $slug => $info ) {
+		$templates[ $slug ] = $info[0];
+	}
 	return $templates;
 } );
 
@@ -40,16 +68,15 @@ add_filter( 'theme_page_templates', function ( $templates ) {
  * 2. When a page uses our template, render our file instead of the theme's.
  */
 add_filter( 'template_include', function ( $template ) {
-	if ( is_page() ) {
-		$slug = get_page_template_slug( get_queried_object_id() );
-		if ( NWC_LANDING_SLUG === $slug ) {
-			$custom = NWC_LANDING_DIR . 'templates/landing-template.php';
-			if ( file_exists( $custom ) ) {
-				return $custom;
-			}
-		}
+	$slug = nwc_current_template();
+	if ( NWC_LANDING_SLUG === $slug ) {
+		$custom = NWC_LANDING_DIR . 'templates/landing-template.php';
+	} elseif ( '' !== $slug ) {
+		$custom = NWC_LANDING_DIR . 'templates/ad-template.php';
+	} else {
+		return $template;
 	}
-	return $template;
+	return file_exists( $custom ) ? $custom : $template;
 } );
 
 /**
@@ -57,8 +84,7 @@ add_filter( 'template_include', function ( $template ) {
  *    filemtime() versioning busts the cache automatically on every deploy.
  */
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! is_page() ) { return; }
-	if ( NWC_LANDING_SLUG !== get_page_template_slug( get_queried_object_id() ) ) { return; }
+	if ( '' === nwc_current_template() ) { return; }
 
 	$css   = NWC_LANDING_DIR . 'assets/css/styles.css';
 	$js    = NWC_LANDING_DIR . 'assets/js/main.js';

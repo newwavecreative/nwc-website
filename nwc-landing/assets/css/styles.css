@@ -562,3 +562,113 @@ p{margin:0}
   .hero__bg img{transform:none !important}
   *{scroll-behavior:auto}
 }
+
+/* =============================================================
+   AD LANDING PAGES (templates/ad-template.php)
+   Reuses everything above; these rules only add the ad-specific
+   pieces: slim nav, service grid, "why us" band, 4-step row, FAQ.
+   ============================================================= */
+
+/* Nav: logo + phone + one CTA (no menu) — CTA stays visible on mobile */
+.nav--ad .nav__phone{margin-left:auto;color:#fff;font-weight:700;opacity:.92;transition:opacity .2s}
+.nav--ad .nav__phone:hover{opacity:1}
+.nav--ad.is-scrolled .nav__phone{color:var(--navy)}
+
+/* Hero: headlines here are longer than "Your Local Digital Agency." */
+.hero--ad .hero__grid{grid-template-columns:min(100%,780px)}
+.hero--ad .hero__title{font-size:clamp(2.4rem,5.6vw,4.5rem);line-height:1.02}
+.hero--ad .hero__sub{max-width:600px}
+
+/* Problem statement */
+.problem__title{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:16px 0 20px;letter-spacing:-.025em}
+
+/* What we do — card grid */
+.svcgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;position:relative;z-index:1}
+.svccard{grid-column:span 2;background:#fff;border:1px solid var(--gray-100);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:clamp(24px,3vw,34px);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.svccard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+/* 5 cards: 3 on top, 2 centered underneath. 4 cards: 2 x 2. */
+.svcgrid--5 .svccard:nth-child(4){grid-column:2 / span 2}
+.svcgrid--4 .svccard{grid-column:span 3}
+.svccard__icon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;font-size:2rem;
+  color:var(--gold);background:linear-gradient(160deg,#fff,var(--gray-100));border:1px solid var(--gray-100);margin-bottom:20px}
+.svccard h3{font-size:1.3rem;margin-bottom:10px}
+.svccard p{color:var(--gray-500)}
+
+/* Why us — dark navy band */
+.why{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--blue),var(--navy));color:#fff;
+  padding-block:clamp(64px,9vw,120px)}
+.why__glow{top:-200px;right:-160px}
+.why__grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,72px);align-items:center}
+.why__head h2{color:#fff;font-size:clamp(1.9rem,4.2vw,3rem);margin:14px 0 28px}
+.why__list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.why__list li{position:relative;padding:20px 22px 20px 64px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:500;font-size:1.05rem;
+  color:rgba(255,255,255,.92)}
+.why__list li::before{content:"✓";position:absolute;left:22px;top:20px;width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:var(--navy);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+
+/* Testimonial / proof (only rendered once real copy exists) */
+.proof{padding-block:clamp(56px,8vw,96px);background:var(--gray-50)}
+.proof__card{max-width:780px;margin:0 auto;text-align:center;background:#fff;border:1px solid var(--gray-100);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:clamp(28px,5vw,52px)}
+.proof__card blockquote{margin:16px 0 22px;font-family:var(--font-head);font-size:clamp(1.2rem,2.4vw,1.6rem);
+  line-height:1.4;color:var(--navy)}
+.proof__card figcaption{display:flex;flex-direction:column;color:var(--gray-500)}
+.proof__card figcaption strong{color:var(--navy)}
+
+/* How it works — 4 steps */
+.bento--4{grid-template-columns:repeat(4,1fr)}
+.bento--4 .bento__cell{min-height:320px;padding:30px 26px}
+.bento--4 .bento__step{left:26px}
+.bento--4 .bento__cell:nth-child(4){background:linear-gradient(155deg,#3a7db0,#082f3f)}
+.bento--4 .bento__cell h3{font-size:1.35rem}
+
+/* FAQ accordion (native <details>, no JS needed) */
+.faq{padding-block:clamp(64px,9vw,120px);background:var(--gray-50)}
+.faq__list{max-width:820px;margin-inline:auto;display:grid;gap:14px}
+.faq__item{background:#fff;border:1px solid var(--gray-100);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);
+  transition:box-shadow .25s var(--ease)}
+.faq__item[open]{box-shadow:var(--shadow)}
+.faq__item summary{list-style:none;cursor:pointer;padding:22px 64px 22px 26px;position:relative;
+  font-family:var(--font-head);font-weight:700;font-size:1.12rem;color:var(--navy)}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;
+  font-weight:800;font-size:1.2rem;transition:transform .25s var(--ease)}
+.faq__item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq__item summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--radius-sm)}
+.faq__item p{padding:0 26px 24px;color:var(--gray-500);font-size:1.05rem}
+
+/* Final CTA — dark version so the last ask stands out */
+.finalcta--ad{position:relative;overflow:hidden;background:var(--navy)}
+.finalcta--ad .finalcta__inner{position:relative;z-index:1}
+.finalcta--ad h2{color:#fff}
+.finalcta--ad p{color:rgba(255,255,255,.8)}
+.finalcta--ad .trustbadge{color:rgba(255,255,255,.75)}
+.finalcta--ad .trustbadge a{color:#fff;text-decoration:underline}
+.finalcta__glow{bottom:-260px;left:50%;transform:translateX(-50%)}
+
+/* Footer — slim */
+.footer--ad .footer__features{margin-bottom:0;border-bottom:0}
+.footer--ad .footer__bottom{align-items:center}
+
+@media (max-width:900px){
+  .nav--ad .nav__cta{display:inline-flex}
+  .svcgrid{grid-template-columns:1fr 1fr}
+  .svccard,.svcgrid--4 .svccard,.svcgrid--5 .svccard:nth-child(4){grid-column:auto}
+  .why__grid{grid-template-columns:1fr}
+  .bento--4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .nav--ad .nav__phone{display:none}
+  .nav--ad .nav__cta{margin-left:auto;padding:.7em 1.1em;font-size:.9rem}
+  .nav--ad .nav__logo-img{height:52px}
+  .svcgrid,.bento--4{grid-template-columns:1fr}
+  .bento--4 .bento__cell{min-height:240px}
+}
+.nav--ad .nav__cta-short{display:none}
+@media (max-width:640px){
+  .nav--ad .nav__cta-long{display:none}
+  .nav--ad .nav__cta-short{display:inline}
+}
