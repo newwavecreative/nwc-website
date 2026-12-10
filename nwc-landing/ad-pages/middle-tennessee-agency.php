@@ -7,14 +7,14 @@ return array(
 	'cta_url'    => "https://newwavecreative.io/contact-us/",
 
 	'hero_title' => "Middle Tennessee's Web, Marketing and AI Partner",
-	'hero_sub'   => "New Wave Creative is a Mt. Juliet agency for websites, SEO, Google Ads, CRM and AI. One senior team you can actually call.",
+	'hero_sub'   => "New Wave Creative is a Mt. Juliet agency for websites, SEO, paid search, CRM and AI. One senior team you can actually call.",
 
 	'problem_title' => "Most businesses end up juggling a web developer, an ads person, a CRM consultant and whoever set up their email.",
 	'problem_text'  => "Nobody sees the whole picture, and when something breaks, everyone points somewhere else. You need one partner who understands how it all fits together.",
 
 	'services' => array(
 		array( "WordPress websites", "Design, development, fixes, speed and ongoing care." ),
-		array( "SEO and Google Ads", "Get found by the people searching for what you offer." ),
+		array( "SEO, SEM and AEO", "Get found by the people searching for what you offer, in search results, paid search and AI answers." ),
 		array( "Marketing and CRM", "GoHighLevel setup, lead follow-up, email marketing and reporting." ),
 		array( "AI implementation", "Website chatbots, workflow automation and AI search visibility." ),
 	),
